@@ -48,6 +48,11 @@ The CTA is the screenshot and the caption ("I'll list the others below in the ca
   - Zoom is the lesser of what centring needs and the ~70% head size above. Never more.
   - If the chin caps the zoom before he's centred, centre him anyway. Fill the strip that opens at the frame edge with a blurred (σ≈38), ~9% darker, 1.35× copy of the same shot under the camera: lane −3 in FCP. Never mirror and never stretch.
   - Don't leave him off-centre, and don't use a fixed zoom cap: a 1.32× cap left him 29–96 px left on 5 of 11 pieces.
+  - **Split view: native scale, one shared transform (Harnoor's fix on IMG_0045, Nov 28 2026; this replaces the zoom-out-with-strips part of the IMG_0027 note).** To reach the ~70% head size, the kit zoomed out to 0.80–0.86 with a different scale and position on every piece. That opened ~80–100 px side strips with blur fill, and the framing jumped at every cut. He set **all eight split clips to one transform: scale 1.0 (0.9995), position (0, −30.5)**. The source is 1:1, fills the width with no side strips, has the hair top tucked right at the seam (y ≈ 925–965) and the head at ≈ 80% of the lower half, with the collar just showing. He accepted face x drifting 580–700 px between pieces rather than reframing each cut.
+    - Never zoom a split below cover: no side strips, so no blur fill is needed (this matches "open areas stay black, never a blurred backdrop").
+    - Use **one transform for every split piece of a take**, computed from the median face over all split pieces. Don't recentre per piece.
+    - Keep the scale close to the source's 1:1 (about 0.92–1.0, and 1.0 when the take is already loose). Never push in past ~1.0. The IMG_0027 "not tight" fix (1.065 → 0.925) still holds.
+  - **Full face: close to native, head high (IMG_0045).** On the opening full-face piece he took the kit's 1.197× down to **1.026×** at (−1.7, −0.8), which is close to the phone's own framing. On the last face piece he kept 1.208× but **raised the shot ~184 px** (position y −10.4 → −0.84), putting the head top near y 240 instead of the kit's 420. Default full face to about 1.0–1.05×. If it is zoomed, keep the head top around y 240–340, not 420.
 - **Top half content** always fills the full 1080×960 edge to edge. A window only gets a black or flat backdrop when it is a terminal or a small object.
 - **Full-screen graphics** (title card, proof beat, cheat sheet) take the whole 1080×1920 and the face goes away.
 - This breaks the usual "keep cards out of y 460–1060" rule on purpose: the face lives in the lower half here, so the face-safe area is y 1000–1500 instead. Keep graphics out of it on split shots.
@@ -149,7 +154,7 @@ Built in `videos/msft-outage/rpn/` from a 1:34 take, cut to a 60.7 s reel. It ke
 - **Post cards: always whole.** Show the **full header** (avatar, name, verified badge, @handle, date) and the **full post text**, scaled to fit, never cropped to a 2-line fragment. **Centre** the card in its area (top half or full frame) with even margins. Mark the key words. **No big view-count pill.** Keep at most the small native count inside the post ("22M views doesn't matter").
 - **No extra labels.** Don't tag drawings with "illustration (his analogy)", "recreation" and the like. Keep only what accuracy needs: the source tag on real posts and pages, and a short source line on numbers from real data (e.g. "Downdetector via Reuters"). If a drawing could pass for a real screenshot, redraw it so it's obviously drawn rather than adding a label.
 - **CTA from his own line** ("send this to a friend"), not a comment keyword.
-- **Face:** one static crop per spine clip from Apple Vision, centred to 0 px in the lower half on splits with the hair 40–70 px under the seam, a uniform scale set per piece (no fixed cap, see **Layout**), and never mirrored.
+- **Face:** one static crop per spine clip from Apple Vision, centred to 0 px in the lower half on splits with the hair 40–70 px under the seam, a uniform scale set per piece (no fixed cap, see **Layout**), and never mirrored. Since IMG_0045 (Nov 28): splits use one shared transform near 1:1, never below cover (see **Layout**).
 
 ### One accent per series, and the series so far
 
@@ -165,6 +170,15 @@ Each RPN-pixel series gets its **own accent and seam**, so no two read as the sa
 | Jellyfish paper reels (`videos/img1709-reels/`) | diff magenta `#FF5CD6` | **diff gutter**: pixel "+" and "−" alternating every 54 px | magnified callout under every paper crop (paper text is too small at phone width) |
 | Riemann hypothesis (`videos/img1769-rpn/`) | chalk lime `#D4FF4F` | **critical line**: dots spaced like the first zeta zeros | the seam carries the subject; prime grid, 1859 → 2026 counter |
 | Nvidia CEO return (`videos/img1805-rpn/`, `img1827-rpn/`) | boot blue `#6F8CFF` | **boot bar**: progress blocks with a pixel power glyph | the `/fast` series; IMG_1827 reused it untouched when asked for "the previous Nvidia style" |
+| Software Factories pt 3, **high contrast** (`videos/img0045-rpn/`) | ultraviolet `#9B4DFF` | the series conveyor belt redrawn in white, with one ultraviolet crate and a pixel crab (Rust) | see **High-contrast variant** below; Harnoor published it |
+
+### High-contrast variant (IMG_0045, Nov 28 2026)
+
+Harnoor: "high contrast style edit fast". The repo had no style by that name, so it was built in the pixel family and published (`videos/img0045-rpn/`: `scripts/kit.py`, `scripts/lut.py`, `hf/index.html`). Say "high contrast".
+- **Canvas:** pure-black floor `#050505` with no dot grid and a faint glow in the accent. Type is pure white `#FFFFFF`, with hard 8 px black shadows and white 4 px borders on cards and chart rows.
+- **One saturated accent** (IMG_0045: ultraviolet `#9B4DFF`), used for numbers, marks, the live row's glow and stamps.
+- **Captions:** Pixelify SemiBold caps on a solid black box with a 3 px white outline. **Never use Bold at caption size:** it closes the C, so "CPU" read as "OPU" and "ANTHROPIC" as "ANTHROPIO". Set words like "CPU" in VT323 in the accent, as with numbers. In HyperFrames, keep Pixelify labels at weight 600.
+- **Grade** (`lut.py`): crush the blacks (toe at 0.045), add an S-curve around 0.42 and a soft shoulder above 0.80 so the skin never clips, and desaturate the shadows by 35%. It's baked into the MP4 only. His published FCP timeline had no LUT or colour effect on the camera, so the live cut was most likely ungraded. Ask whether he wants the grade on the FCP clips or prefers the camera as shot.
 
 - **Tie the seam to the topic** (stitches for outages, ticker for an IPO, diff marks for code review, zeta zeros for Riemann). That is what keeps each series from looking like a template.
 - **"Like the previous X video"** means keep that series' accent, seam, LUT, bed approach and SFX untouched and change only the cut, beats and assets.
@@ -202,6 +216,14 @@ Learned from a reference reel Harnoor sent (structure only, none of its content)
 ### Object-in-hand beats: no visuals (Starship, Nov 15)
 
 Harnoor's rule: when he holds up or points at a physical object, the shot is **full face at scale 1, whole frame, no graphics**. The object and his hands are the visual. Move the caption above his head (about y 210) so it clears the object. Confirm each such beat on 3 stills. Splits go only on lines that aren't about the object (the event, a stat, a post). On the Starship reel that came out as about 34% split and 66% face, which is right for an object-led take.
+
+### Harnoor's FCP pass on IMG_0045: cut and ending (Nov 28 2026)
+
+He made these changes in FCP before publishing (his export against the delivered FCPXML: 75.03 s down to 70.67 s):
+- **Start on the first word.** He trimmed 0.20 s off the head, so the source in-point went from 16.93 to 17.13 with "Rust" at 17.16. The first frame sits within a frame or two of the first word's onset, with no breath or lead-in. `cut.py`'s `start_of` reaches up to 0.2 s back; skip that on the opening piece.
+- **No cheat sheet when the reel ends on a CTA.** He deleted the 2.5 s end card, so the reel ends on "…send you the repo in your DM." and the last swell was trimmed to the cut (0.43 s). On `/fast` reels that close with a comment CTA, end on the CTA. Render the cheat sheet as its own file but leave it off the timeline unless he asks.
+- **Cut a number line that doesn't say what it counts.** He cut "but only 24%." (a bare number after a 0.8 s hesitation, no noun) and its tick SFX. The chart under it already showed "INPUTS MATCHED 24%". When a visual already carries the number, drop a vague or hesitant spoken version of it.
+- He kept every graphics run, the title lane, the crab burst, the Anthropic post cards, both HyperFrames scenes and the repo card. He re-timed them only for the trims, with no visual changes.
 
 ## Build notes
 
