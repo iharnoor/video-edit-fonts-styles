@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=960" />
+<title>IMG_0046 K-shaped split</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* Software Factories part 4: top half of the RPN split (1080x960), HIGH-CONTRAST kit from part 3 (pure black, pure white,
+     ultraviolet #9B4DFF, pixel type, hard shadows). Composition time = reel output time (s). One scene, K 50.60-59.87:
+     his "K-shaped" line drawn as two branches from one trunk. It is his framing (no data), so no numbers on it. */
+  @font-face { font-family: Px; src: url(assets/fonts/PixelifySans.ttf); font-weight: 400 700; }
+  @font-face { font-family: Vt; src: url(assets/fonts/VT323.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 960px; overflow: hidden; background: #050505; }
+  :root { --acc: #9B4DFF; --ink: #FFFFFF; --dim: #B2B2B2; }
+  #root { position: relative; width: 1080px; height: 960px; overflow: hidden; color: var(--ink); font-family: Px, monospace; }
+  .clip { position: absolute; inset: 0; }
+  #floor { background: url(assets/floor.png) 0 0 / 1080px 960px; }
+  .abs { position: absolute; }
+  .hd { left: 0; right: 0; text-align: center; font-weight: 600; font-size: 54px; letter-spacing: 4px; }
+  .sub { left: 0; right: 0; text-align: center; font-family: Vt; font-size: 36px; color: var(--dim); letter-spacing: 3px; }
+  .lab { font-weight: 600; font-size: 40px; letter-spacing: 3px; padding: 6px 18px; border: 4px solid var(--ink); background: #0B0B0B; box-shadow: 8px 8px 0 #000; }
+  .lab.acc { border-color: var(--acc); box-shadow: 0 0 40px rgba(155,77,255,.45), 8px 8px 0 #000; }
+  .lab small { font-family: Vt; font-size: 34px; color: var(--dim); font-weight: 400; }
+  .ax { font-family: Vt; font-size: 32px; color: var(--dim); letter-spacing: 2px; }
+  .kk { font-family: Vt; font-size: 300px; line-height: 1; color: var(--acc); text-shadow: 0 0 40px rgba(155,77,255,.6), 10px 10px 0 #000; }
+  svg { position: absolute; left: 0; top: 0; shape-rendering: crispEdges; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="60" data-width="1080" data-height="960">
+  <div id="floor" class="clip" data-start="0" data-duration="60" data-track-index="0"></div>
+  <div id="sK" class="clip" data-start="50.5" data-duration="9.5" data-track-index="1">
+    <div class="abs hd" style="top:52px">DEVELOPERS WITH AI</div>
+    <div class="abs sub" style="top:124px">BEFORE AI &gt; NOW</div>
+    <svg width="1080" height="960" viewBox="0 0 1080 960">
+      <line x1="90" y1="820" x2="1000" y2="820" stroke="#5A5A5A" stroke-width="4"/>
+      <line x1="90" y1="200" x2="90" y2="820" stroke="#5A5A5A" stroke-width="4"/>
+      <line id="trunk" x1="110" y1="520" x2="470" y2="520" stroke="#FFFFFF" stroke-width="16" stroke-linecap="square" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <line id="up" x1="470" y1="520" x2="930" y2="250" stroke="#9B4DFF" stroke-width="16" stroke-linecap="square" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <line id="dn" x1="470" y1="520" x2="930" y2="770" stroke="#B2B2B2" stroke-width="16" stroke-linecap="square" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"/>
+      <rect id="node" x="458" y="508" width="24" height="24" fill="#FFFFFF" opacity="0"/>
+    </svg>
+    <div class="abs ax" style="left:110px;top:836px">BEFORE AI</div>
+    <div class="abs ax" style="left:430px;top:836px">AI ARRIVES</div>
+    <div class="abs ax" style="left:900px;top:836px">NOW</div>
+    <div class="abs lab" id="lBefore" style="left:120px;top:420px">BETTER BEFORE</div>
+    <div class="abs lab acc" id="lUp" style="left:560px;top:196px">EVEN BETTER</div>
+    <div class="abs lab" id="lDn" style="left:610px;top:660px">WORSE</div>
+    <div class="abs kk" id="kk" style="left:200px;top:560px">K</div>
+  </div>
+</div>
+<script>
+  // reel word onsets (edit/main/out_words.json), seconds
+  const T = { K0: 50.60, better: 52.77, even: 54.21, weren: 56.41, worse: 57.65, kshape: 58.97 };
+  const tl = gsap.timeline({ paused: true });
+  const pop = (sel, at, y = 24) => tl.fromTo(sel, { y, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'power3.out' }, at);
+  ['#lBefore', '#lUp', '#lDn', '#kk'].forEach(s => tl.set(s, { opacity: 0 }, 0));
+  tl.fromTo('#trunk', { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.6, ease: 'power2.out' }, T.K0 + 0.1);
+  pop('#lBefore', T.better);
+  tl.set('#node', { opacity: 1 }, T.even - 0.1);
+  tl.fromTo('#up', { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.5, ease: 'power3.out' }, T.even);
+  pop('#lUp', T.even + 0.35);
+  tl.fromTo('#dn', { attr: { 'stroke-dashoffset': 1 } }, { attr: { 'stroke-dashoffset': 0 }, duration: 0.5, ease: 'power3.out' }, T.weren);
+  pop('#lDn', T.worse);
+  tl.fromTo('#kk', { scale: 1.8, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, T.kshape);
+  tl.set({}, {}, 60);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>

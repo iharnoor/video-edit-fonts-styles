@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Software Factory long form data scenes</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* Software Factories long form (16:9). Series HIGH-CONTRAST kit: #050505 floor, pure white Pixelify caps, VT323 numbers,
+     one ultraviolet accent #9B4DFF, hard 8 px shadows, the conveyor strip. Composition time is local:
+     V 0-8.45 (timeline 451.43), P 8.45-14.95 (timeline 830.91), T 14.95-34.35 (timeline 837.61).
+     The bottom-right 380x450 px stays empty for the corner cam lane. No logos in these scenes. */
+  @font-face { font-family: Px; src: url(assets/fonts/PixelifySans.ttf); font-weight: 400 700; }
+  @font-face { font-family: Vt; src: url(assets/fonts/VT323.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; background: #050505; }
+  :root { --acc: #9B4DFF; --ink: #FFFFFF; --dim: #B2B2B2; --card: #0B0B0B; --line: #5A5A5A; }
+  #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; color: var(--ink); font-family: Px, monospace; }
+  .clip { position: absolute; inset: 0; }
+  #floor { background: radial-gradient(ellipse at 30% 25%, rgba(155,77,255,.14), transparent 55%), #050505; }
+  .abs { position: absolute; }
+  .kick { left: 140px; top: 96px; font-family: Vt; font-size: 40px; letter-spacing: 4px; color: var(--dim); }
+  .kick b { color: var(--acc); font-weight: 400; }
+  .hd { left: 140px; top: 140px; font-weight: 700; font-size: 74px; letter-spacing: 5px; line-height: 1.1; }
+  .src { left: 140px; top: 996px; font-family: Vt; font-size: 30px; color: var(--dim); letter-spacing: 2px; }
+  .belt { left: 0; right: 0; top: 1050px; height: 10px; background: repeating-linear-gradient(90deg, #fff 0 40px, #050505 40px 52px); opacity: .5; }
+  /* V: validation share */
+  .track { left: 140px; width: 1280px; height: 96px; background: var(--card); border: 4px solid var(--ink); box-shadow: 8px 8px 0 #000; overflow: hidden; }
+  .seg { position: absolute; top: 0; height: 100%; display: flex; align-items: center; padding-left: 22px; font-weight: 700; font-size: 36px; letter-spacing: 3px; white-space: nowrap; }
+  .seg.v { left: 0; background: var(--acc); color: #000; }
+  .seg.b { right: 0; background: #1A1A1A; color: var(--ink); justify-content: flex-end; padding-right: 22px; }
+  .rowlab { left: 140px; font-family: Vt; font-size: 40px; letter-spacing: 3px; color: var(--dim); }
+  .rowlab b { color: var(--ink); font-weight: 400; }
+  .big { font-family: Vt; color: #000; }
+  /* P: PRs per day */
+  .col { position: absolute; bottom: 230px; width: 220px; background: var(--ink); box-shadow: 8px 8px 0 #000; transform-origin: 50% 100%; }
+  .col.me { background: var(--acc); }
+  .cnum { position: absolute; width: 420px; text-align: center; font-family: Vt; font-size: 96px; line-height: 1; }
+  .clab { position: absolute; width: 420px; text-align: center; font-weight: 600; font-size: 34px; letter-spacing: 3px; top: 868px; }
+  .clab small { display: block; font-family: Vt; font-size: 30px; color: var(--dim); font-weight: 400; margin-top: 6px; }
+  /* T: triage */
+  .lane { position: absolute; left: 140px; width: 1300px; height: 112px; border: 4px solid var(--ink); background: var(--card); box-shadow: 8px 8px 0 #000; }
+  .pill { position: absolute; top: 18px; width: 96px; height: 68px; font-family: Vt; font-size: 54px; text-align: center; line-height: 68px; border: 4px solid var(--ink); background: #000; }
+  .lane .what { position: absolute; left: 380px; white-space: nowrap; top: 0; height: 104px; display: flex; align-items: center; font-weight: 700; font-size: 36px; letter-spacing: 3px; }
+  .lane.auto { border-color: var(--acc); }
+  .lane.auto .pill { border-color: var(--acc); color: var(--acc); }
+  .stamp { position: absolute; font-weight: 700; font-size: 40px; letter-spacing: 4px; color: #000; background: var(--acc); padding: 6px 22px; box-shadow: 6px 6px 0 #000; }
+  .agentrow { left: 140px; top: 860px; font-family: Vt; font-size: 44px; letter-spacing: 3px; color: var(--dim); }
+  .agentrow b { color: var(--acc); font-weight: 400; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="34.35" data-width="1920" data-height="1080">
+  <div id="floor" class="clip" data-start="0" data-duration="34.35" data-track-index="0"><div class="abs belt"></div></div>
+
+  <!-- V: where a factory's time goes, today vs his prediction -->
+  <div id="sV" class="clip" data-start="0" data-duration="8.45" data-track-index="1">
+    <div class="abs kick">WHERE THE AGENT'S TIME GOES // <b>VERIFICATION</b></div>
+    <div class="abs hd">VERIFY &gt; BUILD?</div>
+    <div class="abs rowlab" style="top:340px"><b>TODAY</b> &middot; ONE 16-HOUR FACTORY MISSION</div>
+    <div class="abs track" id="t1" style="top:396px"><div class="seg v" id="v1" style="width:40%">VERIFY <span class="big" style="font-size:56px;margin-left:16px">40%</span></div><div class="seg b" style="width:60%">EVERYTHING ELSE 60%</div></div>
+    <div class="abs rowlab" id="l2" style="top:580px"><b>SOON?</b> &middot; HARNOOR'S PREDICTION</div>
+    <div class="abs track" id="t2" style="top:636px"><div class="seg v" id="v2" style="width:40%">VERIFY <span class="big" style="font-size:56px;margin-left:16px" id="n2">40%</span></div><div class="seg b" id="b2" style="width:60%">BUILD</div></div>
+    <div class="abs src">SOURCE: TEREZA TÍŽKOVÁ, FACTORY &middot; AI ENGINEER WORLD'S FAIR 2026 (ONE EXAMPLE, NOT AN AVERAGE)</div>
+  </div>
+
+  <!-- P: 11,000 PRs a month vs 10 a day -->
+  <div id="sP" class="clip" data-start="8.45" data-duration="6.5" data-track-index="1">
+    <div class="abs kick">PULL REQUESTS MERGED // <b>PER DAY</b></div>
+    <div class="abs hd">CLAIM VS ME</div>
+    <div class="col" id="c1" style="left:390px;height:520px"></div>
+    <div class="cnum" id="n1" style="left:290px;top:236px">~367</div>
+    <div class="clab" style="left:290px">"11,000 A MONTH"<small>CLAIMED ONLINE</small></div>
+    <div class="col me" id="c2" style="left:990px;height:15px"></div>
+    <div class="cnum" id="nme" style="left:890px;top:700px;color:var(--acc)">10</div>
+    <div class="clab" style="left:890px">HARNOOR<small>10 A DAY, BY HAND</small></div>
+  </div>
+
+  <!-- T: triage lanes -->
+  <div id="sT" class="clip" data-start="14.95" data-duration="19.4" data-track-index="1">
+    <div class="abs kick">DAILY TRIAGE // <b>ASK CLAUDE CODE</b></div>
+    <div class="abs hd">WHO MERGES WHAT</div>
+    <div class="lane" id="L1" style="top:340px">
+      <div class="pill p1" style="left:24px">P1</div><div class="pill p1" style="left:140px">P2</div><div class="pill p1" style="left:256px">P3</div>
+      <div class="what">A HUMAN REVIEWS, THEN MERGES</div>
+    </div>
+    <div class="lane auto" id="L2" style="top:520px">
+      <div class="pill p2" style="left:24px">P4</div><div class="pill p2" style="left:140px">P5</div>
+      <div class="what">OWN DASHBOARD &middot; READ THE TITLE &middot; MERGE</div>
+    </div>
+    <div class="stamp" id="st" style="left:1180px;top:680px">ONE CLICK</div>
+    <div class="abs agentrow" id="ar">AGENTS DO THE SORTING <b>&middot;</b> YOU DO THE JUDGING</div>
+  </div>
+</div>
+
+<script>
+  const tl = gsap.timeline({ paused: true });
+  const pop = (sel, at, y = 24, st = 0.07) => tl.fromTo(sel, { y, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: 'power3.out', stagger: st }, at);
+  const slam = (sel, at, s = 1.6) => tl.fromTo(sel, { scale: s, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: 'back.out(2)' }, at);
+  // ---- V (local 0): "And sooner or later it's gonna become 80% in verification" (80% at 2.86)
+  pop('#sV .kick, #sV .hd', 0.05, 20, 0.08);
+  pop('#sV .rowlab:first-of-type', 0.25); tl.fromTo('#v1', { width: '0%' }, { width: '40%', duration: 0.4, ease: 'power3.out' }, 0.3);
+  pop('#t1', 0.25); pop('#l2', 1.4); pop('#t2', 1.5);
+  const n = { v: 40 };
+  tl.to('#v2', { width: '80%', duration: 0.45, ease: 'power3.out' }, 2.86);
+  tl.to('#b2', { width: '20%', duration: 0.45, ease: 'power3.out' }, 2.86);
+  tl.to(n, { v: 80, duration: 0.45, ease: 'power3.out', onUpdate: () => document.getElementById('n2').textContent = Math.round(n.v) + '%' }, 2.86);
+  pop('#sV .src', 0.6, 10);
+  // ---- P (local 8.45): "I'm merging 10 PRs a day, not thousands" (10 at 8.45+3.40)
+  pop('#sP .kick, #sP .hd', 8.5, 20, 0.08);
+  tl.fromTo('#c1', { scaleY: 0 }, { scaleY: 1, duration: 0.5, ease: 'power3.out' }, 8.7);
+  pop('#n1, #sP .clab:nth-of-type(1)', 8.9);
+  tl.fromTo('#c2', { scaleY: 0 }, { scaleY: 1, duration: 0.3, ease: 'power3.out' }, 8.45 + 3.40);
+  slam('#nme', 8.45 + 3.40); pop('#sP .clab:last-of-type', 8.45 + 3.5);
+  // ---- T (local 14.95): P1 2.88, P4 5.92, dashboard 7.77, merge immediately 11.92, agents 19.06
+  const T0 = 14.95;
+  pop('#sT .kick, #sT .hd', T0 + 0.05, 20, 0.08);
+  pop('#L1', T0 + 2.7); pop('.p1', T0 + 2.88, 16, 0.6);
+  pop('#L2', T0 + 5.8); pop('.p2', T0 + 5.92, 16, 0.4);
+  slam('#st', T0 + 11.92, 1.8);
+  pop('#ar', T0 + 13.69);
+  tl.set({}, {}, 34.35);
+  window.__timelines = window.__timelines || {};
+  window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
