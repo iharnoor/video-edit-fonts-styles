@@ -79,6 +79,7 @@ q = 'https://commons.wikimedia.org/w/api.php?' + urlencode(dict(action='query', 
 ## Deliverables and checks (`~/Movies/FCP/<slug>-graphics/`)
 - `title.mov` (opening title alone, ProRes 4444 alpha; lane 3 "Title" in the FCPXML).
 - `img<N>_rpn.fcpxml` (1.14, real source in/out, 1/30 s grid; `finish.py` exits on off-grid values), validated with `xmllint --dtdvalid ~/.cache/fast-rpn/FCPXMLv1_14.dtd` (copied from `Final Cut Pro.app/Contents/Frameworks/Interchange.framework/Versions/A/Resources/`; xmllint can't read it in place because of the spaces in the path).
+- **No "/" in any project, event or clip name.** Final Cut uses these names as folders inside the library, so a name like "/sandbox" makes the import fail silently while the other reels open fine (Software Factories reels, Dec 1 2026). Write "sandbox", not "/sandbox", and check with `grep 'name="[^"]*/' <file>.fcpxml` (it must print nothing) before opening in FCP.
 - `img<N>_rpn_final.mp4` (H.264, everything baked in), `img<N>_rpn.srt`, `stills/` (3+), `img<N>_matchcut_cuts.jpg` (every overlay row: both shapes on the green ring), `img<N>_contact.jpg`.
 - Read both sheets before calling it done. Say whether you watched the reel through or only checked frames.
 

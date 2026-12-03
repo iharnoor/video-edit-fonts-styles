@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=960" />
+<title>IMG_0065 Berkshire top holdings chart</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* top half of the RPN split (1080x960), reel 31.60-44.60 s: "Currently, Apple is number 1 in Berkshire Hathaway ... And if
+     you count Apple, American Express, and Coke, these 3 holdings are half of Berkshire Hathaway's holding of $300 billion."
+     Data: Berkshire Hathaway 13F for Sep 30, 2026 (filed Nov 16, 2026), as tabulated by 13F trackers: Apple $75.9B (24.95%),
+     American Express $46.1B (15.16%), Coca-Cola $34.4B (11.32%); 13F total $304.2B -> top three 51.4%.
+     All three logos sit blurred from frame 0 and sharpen on the word he says them. Times = seconds into this split run. */
+  @font-face { font-family: Px; src: url(assets/fonts/PixelifySans.ttf); font-weight: 400 700; }
+  @font-face { font-family: Vt; src: url(assets/fonts/VT323.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 960px; overflow: hidden; background: #050505; }
+  :root { --acc: #FFD36E; --ink: #FFFFFF; --dim: #B2B2B2; --line: #5A5A5A; }
+  #root { position: relative; width: 1080px; height: 960px; overflow: hidden; color: var(--ink); font-family: Px, monospace; }
+  .clip { position: absolute; inset: 0; }
+  #floor { background: url(assets/floor.png) 0 0 / 1080px 960px; }
+  .abs { position: absolute; }
+  .hd { left: 0; right: 0; text-align: center; font-weight: 600; font-size: 56px; letter-spacing: 4px; }
+  .sub { left: 0; right: 0; text-align: center; font-family: Vt; font-size: 38px; color: var(--dim); letter-spacing: 3px; }
+  .src { left: 0; right: 0; top: 872px; text-align: center; font-family: Vt; font-size: 30px; color: var(--dim); letter-spacing: 2px; }
+  .src b { color: var(--ink); font-weight: 400; }
+  #base { left: 110px; right: 110px; top: 700px; height: 4px; background: var(--line); }
+  .col { position: absolute; top: 0; width: 240px; height: 960px; }
+  .bar { position: absolute; left: 40px; width: 160px; bottom: 260px; transform-origin: 50% 100%;
+         background: repeating-linear-gradient(to bottom, var(--ink) 0 10px, #9A9A9A 10px 12px); }
+  .col.hot .bar { background: repeating-linear-gradient(to bottom, var(--acc) 0 10px, #B8953F 10px 12px); box-shadow: 0 0 34px rgba(255,211,110,.4); }
+  .val { position: absolute; left: -20px; right: -20px; text-align: center; font-family: Vt; font-size: 66px; color: var(--ink); }
+  .col.hot .val { color: var(--acc); }
+  .pct { position: absolute; left: -20px; right: -20px; text-align: center; font-family: Vt; font-size: 38px; color: var(--dim); }
+  .lg { position: absolute; left: 70px; top: 720px; width: 100px; height: 100px; display: flex; align-items: center; justify-content: center; }
+  .lg img { max-width: 100px; max-height: 100px; filter: brightness(0) invert(1); }
+  #one { left: 156px; height: 64px; padding: 0 16px; background: var(--acc); color: #050505; font-family: Vt; font-size: 58px;
+         display: flex; align-items: center; border: 4px solid #fff; box-shadow: 6px 6px 0 #000; }
+  #brk { left: 150px; width: 780px; top: 176px; height: 26px; border: 4px solid var(--acc); border-bottom: 0; }
+  #half { left: 0; right: 0; top: 70px; display: flex; justify-content: center; }
+  #half span { height: 76px; padding: 0 22px; background: var(--acc); color: #050505; font-family: Vt; font-size: 70px;
+               display: flex; align-items: center; border: 4px solid #fff; box-shadow: 8px 8px 0 #000; }
+  #half em { font-style: normal; font-family: Px; font-weight: 700; font-size: 40px; letter-spacing: 3px; margin-left: 18px; color: #fff;
+             display: flex; align-items: center; text-shadow: 4px 4px 0 #000; }
+  #half em i { font-style: normal; font-family: Vt; font-weight: 400; font-size: 70px; color: var(--acc); margin-left: 14px; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="13" data-width="1080" data-height="960">
+  <div id="floor" class="clip" data-start="0" data-duration="13" data-track-index="0"></div>
+  <div id="sA" class="clip" data-start="0" data-duration="13" data-track-index="1">
+    <div id="hd" class="abs hd" style="top:46px">BERKSHIRE'S TOP 3 STOCKS</div>
+    <div id="sub" class="abs sub" style="top:118px">SHARE OF ITS STOCK PORTFOLIO</div>
+    <div id="cols"></div>
+    <div id="base" class="abs"></div>
+    <div id="one" class="abs">#1</div>
+    <div id="brk" class="abs"></div>
+    <div id="half" class="abs"><span id="hv">0%</span><em id="tot">OF <i>$304B</i></em></div>
+    <div class="abs src">SOURCE: <b>BERKSHIRE 13F, SEP 30 2026</b></div>
+  </div>
+</div>
+<script>
+  const COLS = [
+    { k: 'apple', v: 75.9, p: 25.0, at: 0.56, hot: true },          // "Apple" (is number 1)
+    { k: 'americanexpress', v: 46.1, p: 15.16, at: 5.55 },          // "American Express"
+    { k: 'cocacola', v: 34.4, p: 11.32, at: 6.77 },                 // "Coke"
+  ];
+  const T_ONE = 2.07, T_HALF = 9.24, T_TOT = 11.92;                  // "1", "half", "$300 billion"
+  const MAXH = 360, BASE = 700, X0 = 150, CW = 270;
+  const cols = document.getElementById('cols');
+  COLS.forEach((c, i) => {
+    const h = c.v / 75.9 * MAXH; c.h = h;
+    const d = document.createElement('div'); d.className = 'col' + (c.hot ? ' hot' : ''); d.style.left = (X0 + i * CW) + 'px';
+    d.innerHTML = `<div class="bar" style="height:${h}px"></div><div class="val" style="top:${BASE - h - 118}px">$0B</div>` +
+                  `<div class="pct" style="top:${BASE - h - 58}px">${c.p.toFixed(1)}%</div><div class="lg"><img src="assets/logos/${c.k}.svg" alt=""></div>`;
+    cols.appendChild(d); c.el = d;
+  });
+  document.getElementById('one').style.top = (BASE - COLS[0].h - 200) + 'px';
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('#sA', { scale: 1 }, { scale: 1.03, duration: 13, ease: 'none', transformOrigin: '50% 60%' }, 0);
+  tl.fromTo(['#hd', '#sub'], { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.06 }, 0);
+  COLS.forEach(c => {
+    const bar = c.el.querySelector('.bar'), val = c.el.querySelector('.val'), pct = c.el.querySelector('.pct'), lg = c.el.querySelector('.lg');
+    tl.set(lg, { filter: 'blur(14px)', opacity: 0.32 }, 0); tl.set(bar, { scaleY: 0 }, 0); tl.set([val, pct], { opacity: 0 }, 0);
+    tl.to(lg, { filter: 'blur(0px)', opacity: 1, duration: 0.25, ease: 'power2.out' }, c.at);
+    tl.to(bar, { scaleY: 1, duration: c.hot ? 0.6 : 0.45, ease: 'power3.out' }, c.at + 0.05);
+    const o = { v: 0 };
+    tl.to(o, { v: c.v, duration: c.hot ? 0.6 : 0.45, ease: 'power3.out', onUpdate: () => { val.textContent = '$' + o.v.toFixed(1) + 'B'; } }, c.at + 0.05);
+    tl.fromTo([val, pct], { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, c.at + 0.1);
+  });
+  tl.set('#one', { opacity: 0 }, 0);
+  tl.fromTo('#one', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.22, ease: 'back.out(2)' }, T_ONE);
+  tl.to('#one', { opacity: 0, duration: 0.2 }, T_HALF - 0.3);
+  tl.set(['#brk', '#half'], { opacity: 0 }, 0); tl.set('#tot', { opacity: 0 }, 0);
+  tl.fromTo('#brk', { opacity: 0, scaleX: 0 }, { opacity: 1, scaleX: 1, duration: 0.3, ease: 'power3.out', transformOrigin: '50% 50%' }, T_HALF);
+  tl.to(['#hd', '#sub'], { opacity: 0, duration: 0.2 }, T_HALF);
+  tl.fromTo('#half', { opacity: 0, scale: 1.3 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, T_HALF);
+  const h = { v: 0 }; const hv = document.getElementById('hv');
+  tl.to(h, { v: 51.4, duration: 0.6, ease: 'power3.out', onUpdate: () => { hv.textContent = h.v.toFixed(0) + '%'; } }, T_HALF);
+  tl.fromTo('#tot', { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.25, ease: 'power3.out' }, T_TOT);
+  window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+</script>
+</body>
+</html>

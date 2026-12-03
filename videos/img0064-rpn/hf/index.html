@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=960" />
+<title>IMG_0064 serving throughput chart</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+  /* top half of the RPN split (1080x960) for the takeaway "downloading models is the easy part, but inference engineering ...
+     is the tough part". Data: vLLM blog, June 20 2023, first chart (LLaMA-7B on one A10G, requests/min, one output completion):
+     HF Transformers 8.3, TGI 50.4, vLLM 112.2 -> 13.5x. Times are seconds into the split piece (word onsets). No logos: he names
+     none of the three, so they are plain text labels. */
+  @font-face { font-family: Px; src: url(assets/fonts/PixelifySans.ttf); font-weight: 400 700; }
+  @font-face { font-family: Vt; src: url(assets/fonts/VT323.ttf); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 960px; overflow: hidden; background: #050505; }
+  :root { --acc: #FF6F59; --ink: #FFFFFF; --dim: #B2B2B2; --line: #5A5A5A; }
+  #root { position: relative; width: 1080px; height: 960px; overflow: hidden; color: var(--ink); font-family: Px, monospace; }
+  .clip { position: absolute; inset: 0; }
+  #floor { background: url(assets/floor.png) 0 0 / 1080px 960px; }
+  .abs { position: absolute; }
+  .hd { left: 0; right: 0; text-align: center; font-weight: 700; font-size: 60px; letter-spacing: 4px; }
+  .sub { left: 0; right: 0; text-align: center; font-family: Vt; font-size: 38px; color: var(--dim); letter-spacing: 3px; }
+  .src { left: 0; right: 0; top: 866px; text-align: center; font-family: Vt; font-size: 30px; color: var(--dim); letter-spacing: 2px; }
+  .src b { color: var(--ink); font-weight: 400; }
+  #base { left: 90px; right: 90px; top: 720px; height: 4px; background: var(--line); }
+  .col { position: absolute; top: 0; width: 220px; height: 960px; }
+  .bar { position: absolute; left: 30px; width: 160px; bottom: 240px; transform-origin: 50% 100%;
+         background: repeating-linear-gradient(to bottom, var(--ink) 0 10px, #9A9A9A 10px 12px); }
+  .col.hot .bar { background: repeating-linear-gradient(to bottom, var(--acc) 0 10px, #B8402F 10px 12px); box-shadow: 0 0 34px rgba(255,111,89,.45); }
+  .val { position: absolute; left: -20px; right: -20px; text-align: center; font-family: Vt; font-size: 64px; color: var(--ink); }
+  .col.hot .val { color: var(--acc); }
+  .lab { position: absolute; left: -30px; right: -30px; top: 740px; text-align: center; font-weight: 700; font-size: 30px; letter-spacing: 2px; line-height: 1.1; }
+  #mult { left: 420px; top: 236px; height: 92px; padding: 0 26px; background: var(--acc); color: #050505; font-family: Vt; font-size: 88px;
+          display: flex; align-items: center; border: 4px solid #fff; box-shadow: 8px 8px 0 #000; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="7.2" data-width="1080" data-height="960">
+  <div id="floor" class="clip" data-start="0" data-duration="7.2" data-track-index="0"></div>
+  <div id="sA" class="clip" data-start="0" data-duration="7.2" data-track-index="1">
+    <div id="hd" class="abs hd" style="top:54px">SAME GPU. SAME MODEL.</div>
+    <div id="sub" class="abs sub" style="top:130px">LLAMA-7B ON ONE A10G · REQUESTS / MIN</div>
+    <div id="cols"></div>
+    <div id="base" class="abs"></div>
+    <div id="mult" class="abs">13.5X</div>
+    <div class="abs src">SOURCE: <b>VLLM BLOG, JUNE 2023</b></div>
+  </div>
+</div>
+<script>
+  const BARS = [
+    { lab: 'HF<br>TRANSFORMERS', v: 8.3, at: 0.66 },     // "downloading"
+    { lab: 'TGI', v: 50.4, at: 2.45 },                   // "but"
+    { lab: 'VLLM', v: 112.2, at: 2.83, hot: true },      // "inference"
+  ];
+  const T_MULT = 6.23;                                    // "tough"
+  const MAXH = 400, BASE = 720, X0 = 120, CW = 300;
+  const cols = document.getElementById('cols');
+  BARS.forEach((b, i) => {
+    const h = Math.max(10, b.v / 112.2 * MAXH);
+    const c = document.createElement('div'); c.className = 'col' + (b.hot ? ' hot' : ''); c.style.left = (X0 + i * CW) + 'px';
+    c.innerHTML = `<div class="bar" style="height:${h}px"></div><div class="val" style="top:${BASE - h - 70}px">0</div><div class="lab">${b.lab}</div>`;
+    cols.appendChild(c); b.el = c;
+  });
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo('#sA', { scale: 1 }, { scale: 1.03, duration: 7.2, ease: 'none', transformOrigin: '50% 60%' }, 0);
+  tl.fromTo(['#hd', '#sub'], { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.3, ease: 'power3.out', stagger: 0.06 }, 0);
+  BARS.forEach(b => {
+    const bar = b.el.querySelector('.bar'), val = b.el.querySelector('.val'), lab = b.el.querySelector('.lab');
+    tl.set(bar, { scaleY: 0 }, 0); tl.set(val, { opacity: 0 }, 0); tl.set(lab, { opacity: 0.35 }, 0);
+    tl.to(lab, { opacity: 1, duration: 0.2 }, b.at);
+    tl.to(bar, { scaleY: 1, duration: b.hot ? 0.7 : 0.45, ease: 'power3.out' }, b.at + 0.05);
+    const o = { v: 0 };
+    tl.to(o, { v: b.v, duration: b.hot ? 0.7 : 0.45, ease: 'power3.out', onUpdate: () => { val.textContent = o.v.toFixed(1); } }, b.at + 0.05);
+    tl.fromTo(val, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.2, ease: 'power2.out' }, b.at + 0.05);
+  });
+  tl.set('#mult', { opacity: 0 }, 0);
+  tl.fromTo('#mult', { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: 'back.out(2)' }, T_MULT);
+  window.__timelines = window.__timelines || {}; window.__timelines.main = tl;
+</script>
+</body>
+</html>
